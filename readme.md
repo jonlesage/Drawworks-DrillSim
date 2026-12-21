@@ -18,6 +18,12 @@ Included models:
 
 ## Getting Started:
 
+The parallel-simulation lookup example includes an explicit zero-speed,
+zero-distance interpolation sample, so the generated and supplied tables return
+zero speed at either travel limit. Run `runtests('tests/test_lookupLimits.m')`
+to check the live generator, supplied tables, and near-zero interpolation.
+These are numerical regression checks, not validation for drilling hardware.
+
 To run this example:
 1) Open the *.slx model.
 2) The model should add the "CAD_Files" folder to the MATLAB path. If not, right click on these directories and add to
