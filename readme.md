@@ -23,3 +23,14 @@ To run this example:
 2) The model should add the "CAD_Files" folder to the MATLAB path. If not, right click on these directories and add to
     the path manually.
 3) Run the model to see the dynamic response.
+
+## Legacy speed-limiter tests
+
+The legacy C import examples accept and return motor speed in rpm. Internal
+motor-speed limits are converted from rad/s to rpm before limiting a command.
+The same implementation is included in the standalone, MEX, S-function,
+C Caller, and Design Verifier examples.
+
+Run `runtests('tests')` from the repository root to compile and exercise all
+eight C copies through the supplied MEX wrapper. MATLAB and a supported MEX
+C compiler are required; these tests do not connect to drilling hardware.

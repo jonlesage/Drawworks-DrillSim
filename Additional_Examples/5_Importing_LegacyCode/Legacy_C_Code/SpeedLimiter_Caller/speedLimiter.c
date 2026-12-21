@@ -16,7 +16,6 @@ double speedLimiter(double spdCmd_rpm, double spdMeas_rpm, double x_feet, double
   double Fmax, spdMax, spdMin, vMax, vMin;
 
   // Convert from US units to SI units
-  double spdCmd = spdCmd_rpm*M_PI/30;
   double spdMeas = spdMeas_rpm*M_PI/30;
   double m = m_lb*0.45359237;
   double x = x_feet*0.3048;
@@ -40,9 +39,9 @@ double speedLimiter(double spdCmd_rpm, double spdMeas_rpm, double x_feet, double
   }
   vMin = sqrt(vMin);
 
-  // Drive Speed Maximum and Minimum
-  spdMax = (G*(Np-1)/Rd)*vMax;
-  spdMin = -(G*(Np-1)/Rd)*vMin;
+  // Convert drive speed limits from rad/s to rpm before saturation.
+  spdMax = (G*(Np-1)/Rd)*vMax*30/M_PI;
+  spdMin = -(G*(Np-1)/Rd)*vMin*30/M_PI;
 
   // Saturate Reference Speed Command
   if (spdCmd_rpm > spdMax)
